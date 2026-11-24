@@ -25,3 +25,20 @@ li { margin: 4px 0; }
 .chooser { list-style: none; padding: 0; columns: 2; column-gap: 24px; }
 .chooser li { break-inside: avoid; }
 @media (max-width: 480px) { h1 { font-size: 24px; } .card { padding: 18px 16px; } .chooser { columns: 1; } }
+/* landing page (index.html, tools/landing.py) */
+.hero { text-align: center; margin-bottom: 28px; }
+.hero h1 { font-size: 36px; }
+.lead { font-size: 18px; max-width: 600px; margin: 0 auto 20px; }
+.stores { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.store { display: inline-block; padding: 12px 20px; border-radius: 10px; background: var(--pill); color: var(--pillfg);
+  text-decoration: none; font-weight: 600; min-height: 44px; }
+.store:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.store.soon { background: transparent; color: var(--muted); border: 1px solid var(--line); font-weight: 500; }
+.shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 24px; }
+.shots figure { margin: 0; }
+.shots img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); display: block; }
+.landing .card { margin-bottom: 20px; }
+.points { list-style: none; padding: 0; }
+.points li { margin: 10px 0; }
+.points strong { display: block; }
+@media (max-width: 480px) { .hero h1 { font-size: 28px; } .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } }
