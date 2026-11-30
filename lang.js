@@ -2,7 +2,7 @@
 // visitor's language on first visit. Local only: no tracking, no third-party code.
 (function () {
   var KEY = "stillwing-legal-lang";
-  var CODES = ["en","tr","de","fr","es","pt","it","nl","pl","ru","uk","ar","hi","th","vi","id","ja","ko","zh-Hans","zh-Hant"];
+  var CODES = ["en","tr","de","fr","es","pt","it","nl","pl","ru","uk","ar","hi","th","vi","id","ja","ko","zh-Hans","zh-Hant","sv","nb","da","fi","cs","ro"];
   function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
   function detect() {
@@ -11,6 +11,7 @@
     if (l.indexOf("zh") === 0) return /hant|-tw|-hk|-mo/.test(l) ? "zh-Hant" : "zh-Hans";
     var b = l.split("-")[0];
     if (b === "in") b = "id";
+    if (b === "no" || b === "nn") b = "nb";
     for (var i = 0; i < CODES.length; i++) if (CODES[i].toLowerCase() === b) return CODES[i];
     return "en";
   }
